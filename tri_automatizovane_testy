@@ -1,0 +1,25 @@
+import pytest
+from playwright.sync_api import Page
+
+# Test 1 – kontrola titulu stránky
+def test_homepage_title(page: Page):
+    page.goto("https://engeto.cz")
+
+    assert "Engeto" in page.title()
+
+
+# Test 2 – kontrola viditelnosti loga
+def test_header_logo_visible(page: Page):
+    page.goto("https://engeto.cz")
+
+    logo = page.locator("img[alt*='Engeto']")
+    assert logo.is_visible()
+
+
+# Test 3 – navigace na konkrétní kurz
+def test_python_academy_link(page: Page):
+    page.goto("https://engeto.cz")
+
+    page.get_by_role("link", name="Python Akademie").click()
+
+    assert "python-akademie" in page.url.lower()
